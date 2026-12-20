@@ -57,14 +57,19 @@
 - [x] Built `ContactSection` (`CHAPTER 06 — CONNECTION`), `CopyEmailButton`, and minimal editorial `Footer` wired into `app/page.tsx`
 - [x] Verified `"DROP ME A LINE"`, `anulalsn@gmail.com`, copy-to-clipboard confirmation, `"Send an email"`, and `#contact` scroll-spy
 
-## Phase 4 — Supabase Backend & Storage Integration *(Next Task: Phase 4A)*
-### Phase 4A — Supabase Database & Storage Setup *(Next)*
-- Provision Supabase schema (`site_settings`, `portfolio_sections`, `projects`, `achievements`, `toolkit_categories`, `toolkit_items`)
-- Configure owner-only RLS policies (public read for published, owner-only write)
-- Configure Supabase Storage buckets (`portfolio-media`, `portfolio-documents`)
-- Seed database with initial portfolio content matching all approved chapters
+## Phase 4 — Supabase Backend & Storage Integration *(In Progress)*
+## Phase 4 — Supabase Backend & Storage Integration *(In Progress)*
+### Phase 4A — Supabase Foundation *(Completed & Verified)*
+- [x] Install `@supabase/supabase-js` and `@supabase/ssr`
+- [x] Create browser and server Supabase clients (`lib/supabase/env.ts`, `lib/supabase/client.ts`, `lib/supabase/server.ts`)
+- [x] Prepare `.env.example` and ensure `.env*` / `.env.local` stays excluded from Git
+- [x] Design and apply unified draft/published migrations (`supabase/migrations/202612200001_portfolio_schema.sql`, `supabase/migrations/202612200002_rls_and_storage.sql`) with owner-only `content_drafts`, `publish_entity_draft` / `discard_entity_draft` RPCs, `security_invoker` views, and private `portfolio-staging` / `portfolio-documents` storage
+- [x] Execute non-destructive SQL security verification (`supabase/tests/rls_security_tests.sql`) against the linked remote project confirming `anon`, non-owner `authenticated`, owner, storage, and RPC isolation
+- [x] Create and run one-time local owner initialization script (`scripts/init-owner.mjs`) using in-memory Supabase CLI key retrieval and the Supabase Auth Admin API with public signups disabled (`enable_signup = false`), registering the email-confirmed owner in `public.portfolio_owners`
+- [x] **Gate:** Phase 4A verified and closed; ready for Phase 4B when approved
 
-### Phase 4B — Data Integration
+### Phase 4B — Data Integration & Seeding *(Next)*
+- Seed database with initial portfolio content matching all approved chapters
 - Connect Server Components to Supabase queries with fallback/typed contracts
 
 ## Phase 5 — Owner-Only Admin Dashboard & Publishing Workflow *(Pending)*
