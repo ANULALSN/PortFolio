@@ -75,7 +75,8 @@
 - [x] Verified automated & manual acceptance tests (login, session persistence, logout/cookie invalidation, non-owner denial, zero `Date.now()` dev overlay warnings)
 
 ### Phase 4C — Studio Dashboard & CMS Integration *(In Progress)*
-- **Phase 4C.1:** Studio Dashboard Foundation (protected layout, Studio sidebar & mobile nav, Overview with real DB counts, protected module placeholders)
+- [x] **Phase 4C.1:** Studio Dashboard Foundation (protected layout, Studio sidebar & mobile nav, Overview with real DB counts, protected module placeholders)
+- [ ] **Phase 4C.2:** Media & Document Library (`/admin/media`, private staging uploads, signed previews, metadata editing, safe deletion, reusable asset picker)
 - Connect Server Components to Supabase queries with fallback/typed contracts
 
 ## Phase 5 — Owner-Only Admin Publishing & Media Workflows *(Pending)*
