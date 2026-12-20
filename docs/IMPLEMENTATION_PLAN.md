@@ -68,11 +68,17 @@
 - [x] Create and run one-time local owner initialization script (`scripts/init-owner.mjs`) using in-memory Supabase CLI key retrieval and the Supabase Auth Admin API with public signups disabled (`enable_signup = false`), registering the email-confirmed owner in `public.portfolio_owners`
 - [x] **Gate:** Phase 4A verified and closed; ready for Phase 4B when approved
 
-### Phase 4B — Data Integration & Seeding *(Next)*
-- Seed database with initial portfolio content matching all approved chapters
+### Phase 4B — Secure Administrator Authentication *(Completed & Verified)*
+- [x] Implemented Next.js 16 `proxy.ts` for `@supabase/ssr` session refresh, `/admin/*` & `/preview/*` gating, and `private, no-store` response headers
+- [x] Implemented server-only owner authorization (`lib/auth/admin.ts`: `getVerifiedAdmin`, `requireAdmin`, `assertAdmin`) using `connection()` + `supabase.auth.getUser()` + `is_portfolio_owner()`
+- [x] Built Paper & Glass `/admin/login` and `/admin` auth shell (`app/admin/login/page.tsx`, `components/admin/LoginForm.tsx`, `app/admin/actions.ts`) with `<Suspense>` boundaries and open-redirect protection
+- [x] Verified automated & manual acceptance tests (login, session persistence, logout/cookie invalidation, non-owner denial, zero `Date.now()` dev overlay warnings)
+
+### Phase 4C — Studio Dashboard & CMS Integration *(In Progress)*
+- **Phase 4C.1:** Studio Dashboard Foundation (protected layout, Studio sidebar & mobile nav, Overview with real DB counts, protected module placeholders)
 - Connect Server Components to Supabase queries with fallback/typed contracts
 
-## Phase 5 — Owner-Only Admin Dashboard & Publishing Workflow *(Pending)*
+## Phase 5 — Owner-Only Admin Publishing & Media Workflows *(Pending)*
 - Implement `/admin/login` and `middleware.ts` route protection
 - Build section reorderer (`display_order`) and visibility toggles
 - Build editors for Hero, About, Work, Achievements, Toolkit, and Contact blocks
