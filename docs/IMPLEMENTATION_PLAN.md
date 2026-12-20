@@ -1,0 +1,79 @@
+# Implementation Plan
+
+> **Rule:** Each phase requires user review/approval before proceeding to the next major milestone.
+
+## Phase 1 — Local Design Audit *(Approved)*
+- [x] Inspect workspace files, `spec.pdf`, 5 reference frames, and 15 local assets
+- [x] Catalog dimensions, formats, edge quality, and missing items
+- [x] Define verified vs. estimated design tokens and browser scaling
+- [x] Author `docs/DESIGN_SYSTEM.md`, `docs/ASSET_INVENTORY.md`, `docs/ARCHITECTURE.md`, `docs/IMPLEMENTATION_PLAN.md`, `AGENTS.md`
+- [x] **Gate:** User approval of Phase 1 audit & missing-item decisions
+
+## Phase 2 — Project Initialization & Design Foundation *(Completed — Awaiting Approval)*
+- [x] Initialize Next.js (App Router, TypeScript, Tailwind CSS, ESLint)
+- [x] Configure `next/font/google` (`Instrument Serif`, `Inter`, `DM Mono`, `Caveat`)
+- [x] Implement centralized CSS variables and Paper & Glass utilities in `app/globals.css`
+- [x] Prepare and optimize local assets in `public/assets/` (defringe `-removebg-preview` PNGs, split sprite sheets, obtain 16/16 brand SVGs + `lucide-react`)
+- [x] Build core design primitives (`SectionContainer`, `EditorialHeading`, `ChapterLabel`, `GlassSurface`, `PrimaryButton`, `SecondaryButton`, `HandwrittenNote`, `PaperTextureLayer`, `DecorativeAssetLayer`)
+- [x] Build temporary `/design-system` preview route and verify `lint`, `tsc`, `build`, and `1440×900` / `375×812` screenshots
+- [ ] **Gate:** User approval of Phase 2 design foundation & preview screenshots
+
+## Phase 3 — Public Portfolio Sections (Faithful Reproduction)
+### Phase 3A — Hero Section & Shared Navigation *(Approved Baseline)*
+- [x] Typed data model & local mock data (`types/portfolio.ts`, `data/portfolio.ts`)
+- [x] Shared `FloatingNav` component (`components/layout/FloatingNav.tsx`)
+- [x] `HeroSection` (`components/sections/HeroSection.tsx`) wired to `app/page.tsx`
+- [x] Verified `lint`, `tsc`, `build`, and screenshots across `1440×1024`, `1440×900`, `1366×768`, `1280×800`, `768×1024`, and `375×812`
+- [x] **Gate:** User approval of Phase 3A Hero & Navigation baseline
+
+### Phase 3B — About Section *(Approved Baseline)*
+- [x] Recorded mandatory shared layout rules in `AGENTS.md` and `docs/DESIGN_SYSTEM.md`
+- [x] Extended `types/portfolio.ts` and `data/portfolio.ts` with `AboutContentData`
+- [x] Built `AboutSection` (`components/sections/AboutSection.tsx`) with reversed collage, masking tape, crayon scribble, pressed leaves, overlapping frosted glass card (`rgba(255,255,255,0.30)`, `backdrop-blur-[36px]`, `50px` radius, `box-shadow: none`), 3-column `Instrument Serif` stats, and résumé button
+- [x] Integrated `#about` anchor navigation + `IntersectionObserver` scroll-spy in `FloatingNav.tsx`
+- [x] Verified `lint`, `tsc`, and screenshots across `1440×1024`, `1366×768`, `1280×800`, `768×1024`, and `375×812`
+- [x] **Gate:** User approval of Phase 3B About section & locked frosted glass standard
+
+### Phase 3C — Selected Work (Chapter 03) *(Approved)*
+- [x] Locked frosted glass material standard in `AGENTS.md` and `docs/DESIGN_SYSTEM.md`
+- [x] Extended `types/portfolio.ts` and `data/portfolio.ts` with CMS-ready `ProjectItem` & `WorkContentData`
+- [x] Built `WorkSection`, `FeaturedProjectCard`, `ProjectCard`, `ProjectThumbnail`, and `ProjectLink` reusing `GlassSurface` (`variant="frosted"`) with staggered two-column zigzag layout
+- [x] Verified `lint`, `tsc`, scroll-spy (`#work`), and screenshots across desktop, tablet, and mobile
+- [x] **Gate:** User approval of Phase 3C Selected Work & independent chapter composition
+
+### Phase 3D — Achievements (Chapter 04 — Recognition) *(Approved)*
+- [x] Locked Hero & About compositions and recorded future Hero stop-motion collage animation requirement
+- [x] Extended `types/portfolio.ts` and `data/portfolio.ts` with CMS-ready `AchievementItem` & `AchievementsContentData`
+- [x] Built `AchievementsSection`, `FeaturedAchievementCard`, and `AchievementCard` matching `04-Acheivements.png`
+- [x] **Gate:** User approval of Phase 3D Achievements
+
+### Phase 3E — Toolkit (Chapter 05) *(Approved)*
+- [x] Extended `types/portfolio.ts` and `data/portfolio.ts` with CMS-ready `TechnologyItemData`, `ToolkitCategoryData`, `CurrentExplorationData`, and `ToolkitContentData`
+- [x] Built `ToolkitSection`, `ToolkitCategoryCard`, `TechnologyItem`, and `CurrentExploration` reusing `GlassSurface` (`variant="frosted"`) and all 16 brand SVGs in `public/assets/icons/`
+- [x] **Gate:** User approval of Phase 3E Toolkit
+
+### Phase 3F — Contact & Footer (Chapter 06) *(Completed & Approved)*
+- [x] Extended `types/portfolio.ts` and `data/portfolio.ts` with `ContactContentData` (`email: "anulalsn@gmail.com"`, CMS placeholders for social/resume links) and `FooterContentData`
+- [x] Built `ContactSection` (`CHAPTER 06 — CONNECTION`), `CopyEmailButton`, and minimal editorial `Footer` wired into `app/page.tsx`
+- [x] Verified `"DROP ME A LINE"`, `anulalsn@gmail.com`, copy-to-clipboard confirmation, `"Send an email"`, and `#contact` scroll-spy
+
+## Phase 4 — Supabase Backend & Storage Integration *(Next Task: Phase 4A)*
+### Phase 4A — Supabase Database & Storage Setup *(Next)*
+- Provision Supabase schema (`site_settings`, `portfolio_sections`, `projects`, `achievements`, `toolkit_categories`, `toolkit_items`)
+- Configure owner-only RLS policies (public read for published, owner-only write)
+- Configure Supabase Storage buckets (`portfolio-media`, `portfolio-documents`)
+- Seed database with initial portfolio content matching all approved chapters
+
+### Phase 4B — Data Integration
+- Connect Server Components to Supabase queries with fallback/typed contracts
+
+## Phase 5 — Owner-Only Admin Dashboard & Publishing Workflow *(Pending)*
+- Implement `/admin/login` and `middleware.ts` route protection
+- Build section reorderer (`display_order`) and visibility toggles
+- Build editors for Hero, About, Work, Achievements, Toolkit, and Contact blocks
+- Build file/document uploaders for thumbnails, certificates, and résumé PDF
+- Implement Draft → `/preview` → Publish (`revalidatePath('/')`) workflow
+
+## Phase 6 — Motion, Verification & Deployment Readiness *(Pending)*
+- **Future Hero Stop-Motion Collage Assembly Animation:** Independent `DecorativeAssetLayer` elements arriving from different directions with stepped movement, subtle rotations, and staggered timing into exact locked positions
+- Final visual & responsive checks, `npm run build`, and Vercel deployment readiness

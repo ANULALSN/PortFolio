@@ -1,0 +1,48 @@
+import type { ElementType } from "react";
+
+interface EditorialHeadingProps {
+  prefix: string;
+  italicAccent?: string;
+  suffix?: string;
+  variant?: "hero" | "section";
+  as?: ElementType;
+  className?: string;
+}
+
+/**
+ * Instrument Serif display heading with optional inline Vermilion italic accent.
+ */
+export function EditorialHeading({
+  prefix,
+  italicAccent,
+  suffix,
+  variant = "section",
+  as: Component = "h2",
+  className = "",
+}: EditorialHeadingProps) {
+  const sizeClass =
+    variant === "hero"
+      ? "text-[length:var(--text-hero)] leading-[1.02]"
+      : "text-[length:var(--text-section-heading)] leading-[1.06]";
+
+  const italicSizeClass =
+    variant === "hero"
+      ? "text-[length:var(--text-hero-italic)]"
+      : "text-[length:var(--text-section-heading)]";
+
+  return (
+    <Component
+      className={`font-serif font-normal tracking-[-0.01em] text-[var(--color-ink)] ${sizeClass} ${className}`}
+    >
+      {prefix}
+      {italicAccent ? (
+        <em
+          className={`font-serif italic text-[var(--color-vermilion)] ${italicSizeClass}`}
+        >
+          {italicAccent}
+        </em>
+      ) : null}
+      {suffix ?? null}
+    </Component>
+  );
+}

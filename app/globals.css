@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* =========================================================
+     1. VERIFIED PALETTE (design/spec.pdf)
+     ========================================================= */
+  --color-vermilion: #e4572e;
+  --color-vermilion-hover: #cf4a23;
+  --color-graphite: #6b655c;
+  --color-sage: #a8b5a0;
+  --color-slate: #3e4c6d;
+
+  /* =========================================================
+     2. ESTIMATED SURFACES, INK & GLASS TOKENS (References)
+     ========================================================= */
+  --color-canvas: #ece9e3;
+  --color-ink: #141413;
+  --color-ink-muted: #4b4741;
+
+  --color-glass-bg: rgba(244, 241, 236, 0.72);
+  --color-glass-elevated: rgba(255, 255, 255, 0.65);
+  --color-glass-border: rgba(255, 255, 255, 0.65);
+  --color-glass-border-subtle: rgba(107, 101, 92, 0.14);
+  --color-divider: rgba(107, 101, 92, 0.22);
+
+  --color-glow-vermilion: rgba(228, 87, 46, 0.2);
+  --color-glow-sage: rgba(168, 181, 160, 0.32);
+
+  /* =========================================================
+     3. GLASS & ELEVATION EFFECTS
+     ========================================================= */
+  --blur-glass: 20px;
+  --blur-nav: 18px;
+  --shadow-glass: 0 12px 40px -8px rgba(20, 20, 19, 0.08),
+    0 2px 8px rgba(20, 20, 19, 0.04);
+  --shadow-nav: 0 8px 32px rgba(20, 20, 19, 0.08);
+  --shadow-pill-active: 0 2px 8px rgba(20, 20, 19, 0.08);
+
+  --radius-glass-lg: 24px;
+  --radius-glass-md: 16px;
+  --radius-pill: 9999px;
+
+  /* =========================================================
+     4. FLUID TYPOGRAPHY SCALE (Anchored to 1440px spec.pdf)
+     ========================================================= */
+  --text-hero: clamp(3.25rem, 7.22vw, 6.5rem);          /* 52px -> 104px */
+  --text-hero-italic: clamp(3.125rem, 6.94vw, 6.25rem); /* 50px -> 100px */
+  --text-section-heading: clamp(2.5rem, 5.55vw, 5rem);  /* 40px -> 80px */
+  --text-card-title: clamp(1.5rem, 2.5vw, 2.25rem);     /* 24px -> 36px */
+  --text-label: clamp(0.75rem, 1.388vw, 1.25rem);       /* 12px -> 20px */
+  --text-note: clamp(1.125rem, 1.805vw, 1.625rem);      /* 18px -> 26px */
+  --text-body: clamp(1.0625rem, 1.944vw, 1.75rem);      /* 17px -> 28px */
+  --text-button: clamp(0.9375rem, 1.666vw, 1.5rem);     /* 15px -> 24px */
+
+  /* =========================================================
+     5. LAYOUT & SPACING TOKENS
+     ========================================================= */
+  --container-max: 1240px;
+  --gutter-x: clamp(1.25rem, 5vw, 6.25rem);
+  --section-py: clamp(4rem, 7vw, 7rem);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-vermilion: var(--color-vermilion);
+  --color-graphite: var(--color-graphite);
+  --color-sage: var(--color-sage);
+  --color-slate: var(--color-slate);
+  --color-canvas: var(--color-canvas);
+  --color-ink: var(--color-ink);
+
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+  --font-handwriting: var(--font-caveat), cursive;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Base Paper & Glass Utilities */
+.glass-surface {
+  background: var(--color-glass-bg);
+  backdrop-filter: blur(var(--blur-glass)) saturate(120%);
+  -webkit-backdrop-filter: blur(var(--blur-glass)) saturate(120%);
+  border: 1px solid var(--color-glass-border);
+  box-shadow: var(--shadow-glass);
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Verified Frosted Glass Variant (About Card — Figma inspected properties, CSS blur calibrated) */
+.glass-surface-frosted {
+  background: rgba(255, 255, 255, 0.3);
+  /* Provisional subtle white border until exact Figma linear-gradient stroke stops are supplied */
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: none;
+}
+
+.paper-grain-overlay {
+  background-image: url("/assets/paper-texture.png");
+  background-size: 900px auto;
+  background-repeat: repeat;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
