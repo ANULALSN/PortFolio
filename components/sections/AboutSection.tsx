@@ -4,6 +4,7 @@ import {
   DecorativeAssetLayer,
   EditorialHeading,
   HandwrittenNote,
+  ScrollReveal,
   SecondaryButton,
 } from "@/components/primitives";
 import type { AboutContentData } from "@/types/portfolio";
@@ -26,7 +27,7 @@ export function AboutSection({ data }: AboutSectionProps) {
       className="relative w-full scroll-mt-4 overflow-x-clip lg:flex lg:min-h-[100svh] lg:items-center lg:justify-center lg:px-6 lg:pb-6 lg:pt-[88px]"
     >
       {/* Desktop (lg+) balanced viewport-height-aware proportional stage */}
-      <div className="relative hidden aspect-[1240/640] w-[min(84%,1240px,calc((100svh-96px)*1.96))] [container-type:inline-size] lg:block">
+      <ScrollReveal className="relative hidden aspect-[1240/640] w-[min(84%,1240px,calc((100svh-96px)*1.96))] [container-type:inline-size] lg:block">
         {/* Top-right handwritten annotation */}
         <div className="absolute right-[6%] top-[1%] z-[15]">
           <HandwrittenNote
@@ -144,10 +145,10 @@ export function AboutSection({ data }: AboutSectionProps) {
             </SecondaryButton>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
 
       {/* Tablet & Mobile (< lg) natural stacked layout */}
-      <div className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-5 pb-14 pt-20 sm:px-8 sm:pb-16 sm:pt-24 lg:hidden">
+      <ScrollReveal className="relative mx-auto flex w-full max-w-3xl flex-col items-center px-5 pb-14 pt-20 sm:px-8 sm:pb-16 sm:pt-24 lg:hidden">
         <div className="mb-4 flex w-full justify-end">
           <HandwrittenNote rotationDeg={-10}>{data.marginNote}</HandwrittenNote>
         </div>
@@ -236,7 +237,7 @@ export function AboutSection({ data }: AboutSectionProps) {
             className="absolute bottom-[4%] right-[4%] z-[15] w-[26%]"
           />
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

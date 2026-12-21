@@ -37,7 +37,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
       <GlassSurface
         variant="frosted"
         radius="lg"
-        className="h-full"
+        className="h-full transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
         surfaceClassName="flex h-full flex-col p-5 sm:p-7"
       >
         <ProjectThumbnail

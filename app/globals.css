@@ -129,4 +129,26 @@
     opacity: 1 !important;
     transform: none !important;
   }
+  .reveal-section {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* Phase 5B/5C: Progressive-enhancement section scroll reveals */
+.reveal-section {
+  transition: opacity 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal-section[data-reveal="pending"] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+.reveal-section[data-reveal="visible"] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }

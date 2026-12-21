@@ -101,5 +101,5 @@
 
 ## Phase 6 — Motion, Verification & Deployment Readiness *(In Progress)*
 - [x] **Phase 5A — Hero Stop-Motion Collage Animation:** Staggered stepped CSS entrance (`steps(5, end)`) across all Hero collage pieces with `prefers-reduced-motion` support and zero layout shift
-- [ ] **Phase 5B & 5C — Section Scroll Reveals & Micro-Interactions:** Subtle once-only IntersectionObserver section reveals, refined button press feedback, and card/navbar transitions (awaiting visual review)
-- [ ] Final visual & responsive checks, `npm run build`, and Vercel deployment readiness
+- [x] **Phase 5B & 5C — Section Scroll Reveals, Micro-Interactions & Liquid Glass Nav:** Subtle once-only IntersectionObserver section reveals, refined button press feedback, project card hover lift, and shared sliding Liquid Glass navbar capsule
+- [ ] **Phase 6 — Production Readiness:** SEO metadata, `robots.ts`, `sitemap.ts`, accessibility/performance/security review, and final build/smoke verification

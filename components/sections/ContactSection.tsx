@@ -6,6 +6,7 @@ import {
   GlassSurface,
   HandwrittenNote,
   PrimaryButton,
+  ScrollReveal,
   SecondaryButton,
 } from "@/components/primitives";
 import type { ContactContentData } from "@/types/portfolio";
@@ -39,7 +40,7 @@ export function ContactSection({ data }: ContactSectionProps) {
       aria-label="Contact"
       className="relative w-full scroll-mt-24 overflow-x-clip px-5 py-16 sm:px-8 sm:py-20 lg:px-14 lg:py-20"
     >
-      <div className="relative mx-auto w-full max-w-[1220px]">
+      <ScrollReveal className="relative mx-auto w-full max-w-[1220px]">
         <div className="relative mx-auto max-w-[980px]">
           {/* Handwritten note top-right */}
           <div className="mb-4 flex justify-end pr-2 sm:pr-6">
@@ -152,7 +153,7 @@ export function ContactSection({ data }: ContactSectionProps) {
             </GlassSurface>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

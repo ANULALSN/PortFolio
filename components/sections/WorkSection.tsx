@@ -2,6 +2,7 @@ import {
   ChapterLabel,
   EditorialHeading,
   HandwrittenNote,
+  ScrollReveal,
 } from "@/components/primitives";
 import type { WorkContentData } from "@/types/portfolio";
 import { FeaturedProjectCard } from "./work/FeaturedProjectCard";
@@ -35,7 +36,7 @@ export function WorkSection({ data, includeDrafts = false }: WorkSectionProps) {
       aria-label="Selected Work"
       className="relative w-full scroll-mt-24 overflow-x-clip px-5 py-16 sm:px-8 sm:py-20 lg:px-14 lg:py-24"
     >
-      <div className="relative mx-auto w-full max-w-[1220px]">
+      <ScrollReveal className="relative mx-auto w-full max-w-[1220px]">
         {/* Section Header */}
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
@@ -92,7 +93,7 @@ export function WorkSection({ data, includeDrafts = false }: WorkSectionProps) {
             </div>
           </>
         ) : null}
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -5,5 +5,6 @@ export { GlassSurface } from "./GlassSurface";
 export { HandwrittenNote } from "./HandwrittenNote";
 export { PaperTextureLayer } from "./PaperTextureLayer";
 export { PrimaryButton } from "./PrimaryButton";
+export { ScrollReveal } from "./ScrollReveal";
 export { SecondaryButton } from "./SecondaryButton";
 export { SectionContainer } from "./SectionContainer";

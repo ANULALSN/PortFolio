@@ -2,6 +2,7 @@ import {
   ChapterLabel,
   EditorialHeading,
   HandwrittenNote,
+  ScrollReveal,
 } from "@/components/primitives";
 import type { AchievementsContentData } from "@/types/portfolio";
 import { AchievementCard } from "./achievements/AchievementCard";
@@ -37,7 +38,7 @@ export function AchievementsSection({
       aria-label="Achievements"
       className="relative w-full scroll-mt-24 overflow-x-clip px-5 py-16 sm:px-8 sm:py-20 lg:px-14 lg:py-24"
     >
-      <div className="relative mx-auto w-full max-w-[1220px]">
+      <ScrollReveal className="relative mx-auto w-full max-w-[1220px]">
         {/* Section Header */}
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
@@ -85,7 +86,7 @@ export function AchievementsSection({
             </div>
           </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

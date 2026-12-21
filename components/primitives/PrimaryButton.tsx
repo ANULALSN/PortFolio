@@ -20,7 +20,7 @@ type PrimaryButtonAsButton = PrimaryButtonBaseProps &
 export type PrimaryButtonProps = PrimaryButtonAsLink | PrimaryButtonAsButton;
 
 const sharedClasses =
-  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] bg-[var(--color-vermilion)] px-7 py-3.5 font-sans font-medium text-[length:var(--text-button)] leading-none text-white transition-colors duration-200 hover:bg-[var(--color-vermilion-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-vermilion)] cursor-pointer";
+  "inline-flex items-center justify-center gap-2 rounded-[var(--radius-pill)] bg-[var(--color-vermilion)] px-7 py-3.5 font-sans font-medium text-[length:var(--text-button)] leading-none text-white transition-[color,background-color,transform] duration-200 hover:bg-[var(--color-vermilion-hover)] active:scale-[0.985] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-vermilion)] cursor-pointer";
 
 /**
  * Solid Vermilion pill CTA button/link.

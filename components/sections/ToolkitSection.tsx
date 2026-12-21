@@ -2,6 +2,7 @@ import {
   ChapterLabel,
   EditorialHeading,
   HandwrittenNote,
+  ScrollReveal,
 } from "@/components/primitives";
 import type { ToolkitContentData } from "@/types/portfolio";
 import { CurrentExploration } from "./toolkit/CurrentExploration";
@@ -31,7 +32,7 @@ export function ToolkitSection({ data }: ToolkitSectionProps) {
       aria-label="Toolkit"
       className="relative w-full scroll-mt-24 overflow-x-clip px-5 py-16 sm:px-8 sm:py-20 lg:px-14 lg:py-24"
     >
-      <div className="relative mx-auto w-full max-w-[1220px]">
+      <ScrollReveal className="relative mx-auto w-full max-w-[1220px]">
         {/* Section Header */}
         <div className="flex flex-wrap items-start justify-between gap-6">
           <div>
@@ -81,7 +82,7 @@ export function ToolkitSection({ data }: ToolkitSectionProps) {
 
         {/* Bottom "In Practice" Spotlight */}
         <CurrentExploration data={data.exploration} />
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -26,6 +26,7 @@ export function FeaturedProjectCard({ project }: FeaturedProjectCardProps) {
       <GlassSurface
         variant="frosted"
         radius="xl"
+        className="transition-transform duration-300 ease-out group-hover:-translate-y-0.5"
         surfaceClassName="p-5 sm:p-8 lg:p-10"
       >
         <ProjectThumbnail
