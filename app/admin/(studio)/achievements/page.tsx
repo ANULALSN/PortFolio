@@ -1,30 +1,60 @@
 import { Suspense } from "react";
-import { StudioModulePlaceholder } from "@/components/admin/StudioModulePlaceholder";
+import { AchievementsEditorClient } from "@/components/admin/AchievementsEditorClient";
+import {
+  ChapterLabel,
+  EditorialHeading,
+  GlassSurface,
+} from "@/components/primitives";
 import { requireAdmin } from "@/lib/auth/admin";
+import { getAchievementsEditorData } from "@/lib/studio/achievements";
+import { listMediaAssets } from "@/lib/studio/media";
 
 export const instant = false;
 
-async function AchievementsModuleContent() {
+async function AchievementsManagerContent() {
   await requireAdmin();
+  const [initialAchievements, documentAssets] = await Promise.all([
+    getAchievementsEditorData(),
+    listMediaAssets({ filter: "documents" }),
+  ]);
+
   return (
-    <StudioModulePlaceholder
-      eyebrow="STUDIO — ACHIEVEMENTS"
-      titlePrefix="Moments & "
-      titleItalic="Recognition"
-      description="Curate awards, certifications, academic milestones, and private certificate documents."
-      upcomingCapabilities={[
-        "Manage featured award card and recognition grid (`achievements`)",
-        "Attach private certificate PDFs via `portfolio-documents`",
-        "Draft edits and controlled publishing",
-      ]}
+    <AchievementsEditorClient
+      initialAchievements={initialAchievements}
+      documentAssets={documentAssets}
     />
   );
 }
 
 export default function StudioAchievementsPage() {
   return (
-    <Suspense fallback={null}>
-      <AchievementsModuleContent />
-    </Suspense>
+    <div className="space-y-5 pt-1">
+      <header className="space-y-1.5">
+        <ChapterLabel tone="graphite">STUDIO — ACHIEVEMENTS</ChapterLabel>
+        <EditorialHeading
+          as="h1"
+          prefix="Moments & "
+          italicAccent="Recognition"
+          suffix="."
+          className="!text-[clamp(2rem,3.4vw,2.75rem)]"
+        />
+        <p className="font-sans text-[15px] text-[var(--color-graphite)]">
+          Manage awards, certifications, private certificate PDFs, and display
+          order without altering the live portfolio.
+        </p>
+      </header>
+
+      <Suspense
+        fallback={
+          <GlassSurface variant="frosted" radius="lg" surfaceClassName="!p-6">
+            <p className="font-mono text-[12px] uppercase tracking-[0.08em] text-[var(--color-graphite)]">
+              Loading achievements...
+            </p>
+          </GlassSurface>
+        }
+      >
+        <AchievementsManagerContent />
+      </Suspense>
+    </div>
   );
 }
