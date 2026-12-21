@@ -16,10 +16,12 @@ import { useMemo, useState, useTransition } from "react";
 import {
   createProjectDraftAction,
   discardProjectDraftAction,
+  publishProjectAction,
   reorderProjectsDraftAction,
   saveProjectDraftAction,
 } from "@/app/admin/(studio)/projects/actions";
 import { MediaAssetPicker } from "@/components/admin/MediaAssetPicker";
+import { PublishControlBar } from "@/components/admin/PublishControlBar";
 import {
   GlassSurface,
   PrimaryButton,
@@ -384,6 +386,38 @@ export function ProjectsEditorClient({
     });
   };
 
+  const handlePublish = () => {
+    if (!selectedProject || isDirty) return;
+    setFeedback(null);
+    startTransition(async () => {
+      const res = await publishProjectAction({
+        id: selectedProject.id,
+        expectedUpdatedAt: selectedProject.updatedAt,
+      });
+      if (!res.ok) {
+        setFeedback({
+          type: "error",
+          text: res.error ?? "Failed to publish project.",
+        });
+        return;
+      }
+      setProjects((prev) =>
+        prev.map((p) =>
+          p.id === selectedProject.id
+            ? { ...p, isPublished: true, hasDraft: false }
+            : p
+        )
+      );
+      setFeedback({
+        type: "success",
+        text: res.warning
+          ? `Project published. Note: ${res.warning}`
+          : "Project draft published to the live database.",
+      });
+      router.refresh();
+    });
+  };
+
   return (
     <div className="space-y-4">
       {feedback ? (
@@ -622,6 +656,16 @@ export function ProjectsEditorClient({
                 ) : null}
               </div>
             </div>
+
+            {selectedProject ? (
+              <PublishControlBar
+                isPublished={selectedProject.isPublished}
+                hasDraft={selectedProject.hasDraft}
+                isDirty={isDirty}
+                isPending={isPending}
+                onPublish={handlePublish}
+              />
+            ) : null}
 
             {/* Title & Slug */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

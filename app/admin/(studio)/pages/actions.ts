@@ -263,13 +263,18 @@ export async function saveAboutDraftAction(
         60
       ),
       resumeMediaId,
-      resumeUrl: validateCtaHref(input.resumeUrl || "#about", "Résumé fallback"),
+      resumeUrl: resumeMediaId
+        ? `/api/documents/${resumeMediaId}`
+        : validateCtaHref(input.resumeUrl || "#about", "Résumé fallback"),
     };
 
     const updatedAt = await upsertContentDraft({
       entityTable: "portfolio_sections",
       entityId: sectionId,
-      draftPayload: { published_content: publishedContent },
+      draftPayload: {
+        published_content: publishedContent,
+        media_action: resumeMediaId ? "replace" : "remove",
+      },
       stagedMediaId: resumeMediaId,
       userId: admin.userId,
     });
@@ -430,6 +435,173 @@ export async function saveFooterDraftAction(
       ok: false,
       error:
         err instanceof Error ? err.message : "Failed to save Footer draft.",
+    };
+  }
+}
+
+export interface PageSectionPublishResult {
+  ok: boolean;
+  error?: string;
+  warning?: string;
+}
+
+export async function publishPageSectionAction(input: {
+  section: "hero" | "about" | "contact" | "footer";
+  expectedUpdatedAt?: string | null;
+}): Promise<PageSectionPublishResult> {
+  try {
+    await assertAdmin();
+    const { publishEntityDraft } = await import("@/lib/studio/publish");
+    const supabase = await createServerSupabaseClient();
+
+    if (input.section === "hero" || input.section === "about") {
+      const { data: sec } = await supabase
+        .from("portfolio_sections")
+        .select("id")
+        .eq("block_type", input.section)
+        .maybeSingle();
+      if (!sec?.id) {
+        return { ok: false, error: `No saved ${input.section} draft found.` };
+      }
+      return await publishEntityDraft({
+        entityTable: "portfolio_sections",
+        entityId: sec.id,
+        expectedUpdatedAt: input.expectedUpdatedAt,
+      });
+    }
+
+    if (input.section === "footer") {
+      const { data: settings } = await supabase
+        .from("site_settings")
+        .select("id")
+        .eq("singleton_key", "default")
+        .maybeSingle();
+      if (!settings?.id) {
+        return { ok: false, error: "No saved site settings draft found." };
+      }
+      return await publishEntityDraft({
+        entityTable: "site_settings",
+        entityId: settings.id,
+        expectedUpdatedAt: input.expectedUpdatedAt,
+      });
+    }
+
+    // Contact: publishes `portfolio_sections` ('contact') and shared `site_settings` if present
+    const [secRes, settingsRes] = await Promise.all([
+      supabase
+        .from("portfolio_sections")
+        .select("id")
+        .eq("block_type", "contact")
+        .maybeSingle(),
+      supabase
+        .from("site_settings")
+        .select("id")
+        .eq("singleton_key", "default")
+        .maybeSingle(),
+    ]);
+
+    const warnings: string[] = [];
+    let publishedAny = false;
+
+    if (secRes.data?.id) {
+      const { data: secDraft } = await supabase
+        .from("content_drafts")
+        .select("id")
+        .eq("entity_table", "portfolio_sections")
+        .eq("entity_id", secRes.data.id)
+        .maybeSingle();
+      if (secDraft) {
+        const res = await publishEntityDraft({
+          entityTable: "portfolio_sections",
+          entityId: secRes.data.id,
+        });
+        if (!res.ok) return res;
+        if (res.warning) warnings.push(res.warning);
+        publishedAny = true;
+      }
+    }
+
+    if (settingsRes.data?.id) {
+      const { data: setDraft } = await supabase
+        .from("content_drafts")
+        .select("id")
+        .eq("entity_table", "site_settings")
+        .eq("entity_id", settingsRes.data.id)
+        .maybeSingle();
+      if (setDraft) {
+        const res = await publishEntityDraft({
+          entityTable: "site_settings",
+          entityId: settingsRes.data.id,
+        });
+        if (!res.ok) return res;
+        if (res.warning) warnings.push(res.warning);
+        publishedAny = true;
+      }
+    }
+
+    if (!publishedAny) {
+      return { ok: false, error: "No saved Contact or Site Settings draft found." };
+    }
+
+    return {
+      ok: true,
+      warning: warnings.length > 0 ? warnings.join(" ") : undefined,
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to publish section.",
+    };
+  }
+}
+
+export async function discardPageSectionDraftAction(
+  section: "hero" | "about" | "contact" | "footer"
+): Promise<{ ok: boolean; error?: string }> {
+  try {
+    await assertAdmin();
+    const supabase = await createServerSupabaseClient();
+
+    if (section === "hero" || section === "about" || section === "contact") {
+      const { data: sec } = await supabase
+        .from("portfolio_sections")
+        .select("id")
+        .eq("block_type", section)
+        .maybeSingle();
+      if (sec?.id) {
+        const { error } = await supabase
+          .from("content_drafts")
+          .delete()
+          .eq("entity_table", "portfolio_sections")
+          .eq("entity_id", sec.id);
+        if (error) throw new Error(error.message);
+      }
+    }
+
+    if (section === "contact" || section === "footer") {
+      const { data: settings } = await supabase
+        .from("site_settings")
+        .select("id")
+        .eq("singleton_key", "default")
+        .maybeSingle();
+      if (settings?.id) {
+        const { error } = await supabase
+          .from("content_drafts")
+          .delete()
+          .eq("entity_table", "site_settings")
+          .eq("entity_id", settings.id);
+        if (error) throw new Error(error.message);
+      }
+    }
+
+    revalidatePath("/admin/pages");
+    revalidatePath("/admin");
+    revalidatePath("/preview");
+    return { ok: true };
+  } catch (err) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "Failed to discard draft.",
     };
   }
 }

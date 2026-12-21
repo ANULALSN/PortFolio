@@ -84,7 +84,7 @@
 - [x] **Phase 4C.7A:** Publication Architecture & Dependency Audit (`docs/PUBLICATION_ARCHITECTURE.md` — F-01 explicit clearing, F-02 server-only `/api/documents/[id]` delivery, F-03 scoped `remotePatterns` + unoptimized private previews, F-04 Storage/DB consistency, F-05 individual publication first)
 - [x] **Phase 4C.7B:** Private Preview Route (`/preview` with merged drafts, signed staging media, `no-store`, `PortfolioPageView` reuse)
 - [x] **Phase 4C.7C:** Private Storage, Media Promotion & Controlled Delivery (`202612210003_private_storage_rls.sql` applied remotely, `/api/documents/[id]`, `/api/media/[id]`, `lib/studio/media-promotion.ts` with concurrency & rollback guards, remote security matrix verified)
-- [ ] **Phase 4C.7D:** Individual Entity Publication Workflow (Backward-compatible `publish_entity_draft` explicit clearing, per-entity publish, parent category dependency checks, `revalidatePath('/')`; Publish-All deferred until verified)
+- [x] **Phase 4C.7D:** Individual Entity Publication & Discard Controls (`202612210004_publish_explicit_clearing_and_concurrency.sql` applied remotely, `publication_receipts`, shared-reference archival protection, `media_action` + key-presence clearing, `lib/studio/publish.ts`, `PublishControlBar` across all Studio editors)
 - [ ] **Phase 4C.7E:** Public Portfolio Integration (`app/page.tsx` connected to published Supabase queries with `data/portfolio.ts` fallback)
 - Connect Server Components to Supabase queries with fallback/typed contracts
 

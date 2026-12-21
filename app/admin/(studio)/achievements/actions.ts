@@ -14,6 +14,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 export interface AchievementActionResult {
   ok: boolean;
   error?: string;
+  warning?: string;
   achievementId?: string;
   updatedAt?: string;
   revertedData?: AchievementDraftPayload;
@@ -55,6 +56,7 @@ function toDraftPayload(
     is_featured: data.isFeatured,
     accent_tone: data.accentTone,
     display_order: data.displayOrder,
+    media_action: data.certificateMediaId ? "replace" : "remove",
   };
 }
 
@@ -304,6 +306,7 @@ export async function reorderAchievementsDraftAction(
             verification_url: ach.verification_url ?? null,
             is_featured: Boolean(ach.is_featured),
             accent_tone: ach.accent_tone ?? "none",
+            media_action: "keep",
           };
 
       upserts.push({
@@ -436,4 +439,22 @@ export async function discardAchievementDraftAction(
           : "Failed to discard achievement draft.",
     };
   }
+}
+
+export async function publishAchievementAction(input: {
+  id: string;
+  expectedUpdatedAt?: string | null;
+}): Promise<AchievementActionResult> {
+  const { publishEntityDraft } = await import("@/lib/studio/publish");
+  const res = await publishEntityDraft({
+    entityTable: "achievements",
+    entityId: input.id,
+    expectedUpdatedAt: input.expectedUpdatedAt,
+  });
+  return {
+    ok: res.ok,
+    error: res.error,
+    warning: res.warning,
+    achievementId: input.id,
+  };
 }

@@ -53,28 +53,42 @@ export async function GET(
   }
 
   // Verify active published reference & parent section visibility
-  const [settingsRes, achievementRes, sectionsRes] = await Promise.all([
-    publicSupabase
-      .from("site_settings")
-      .select("id")
-      .eq("singleton_key", "default")
-      .eq("is_published", true)
-      .eq("resume_media_id", id)
-      .maybeSingle(),
-    publicSupabase
-      .from("achievements")
-      .select("id")
-      .eq("is_published", true)
-      .eq("certificate_media_id", id)
-      .limit(1)
-      .maybeSingle(),
-    publicSupabase
-      .from("portfolio_sections")
-      .select("block_type, is_published, is_visible")
-      .in("block_type", ["about", "contact", "achievements"]),
-  ]);
+  const [settingsRes, achievementRes, aboutSectionRes, sectionsRes] =
+    await Promise.all([
+      publicSupabase
+        .from("site_settings")
+        .select("id")
+        .eq("singleton_key", "default")
+        .eq("is_published", true)
+        .eq("resume_media_id", id)
+        .maybeSingle(),
+      publicSupabase
+        .from("achievements")
+        .select("id")
+        .eq("is_published", true)
+        .eq("certificate_media_id", id)
+        .limit(1)
+        .maybeSingle(),
+      publicSupabase
+        .from("portfolio_sections")
+        .select("id")
+        .eq("block_type", "about")
+        .eq("is_published", true)
+        .eq("is_visible", true)
+        .eq("published_content->>resumeMediaId", id)
+        .maybeSingle(),
+      publicSupabase
+        .from("portfolio_sections")
+        .select("block_type, is_published, is_visible")
+        .in("block_type", ["about", "contact", "achievements"]),
+    ]);
 
-  if (settingsRes.error || achievementRes.error || sectionsRes.error) {
+  if (
+    settingsRes.error ||
+    achievementRes.error ||
+    aboutSectionRes.error ||
+    sectionsRes.error
+  ) {
     return NextResponse.json(
       { error: "Unable to verify document availability." },
       { status: 500, headers: NO_STORE_HEADERS }
@@ -90,9 +104,10 @@ export async function GET(
   }
 
   const hasResumeRef =
-    Boolean(settingsRes.data) &&
-    ((sectionVisible.get("about") ?? true) ||
-      (sectionVisible.get("contact") ?? true));
+    Boolean(aboutSectionRes.data) ||
+    (Boolean(settingsRes.data) &&
+      ((sectionVisible.get("about") ?? true) ||
+        (sectionVisible.get("contact") ?? true)));
 
   const hasCertificateRef =
     Boolean(achievementRes.data) &&

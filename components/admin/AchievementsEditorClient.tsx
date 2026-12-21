@@ -16,10 +16,12 @@ import { useMemo, useState, useTransition } from "react";
 import {
   createAchievementDraftAction,
   discardAchievementDraftAction,
+  publishAchievementAction,
   reorderAchievementsDraftAction,
   saveAchievementDraftAction,
 } from "@/app/admin/(studio)/achievements/actions";
 import { MediaAssetPicker } from "@/components/admin/MediaAssetPicker";
+import { PublishControlBar } from "@/components/admin/PublishControlBar";
 import {
   GlassSurface,
   PrimaryButton,
@@ -364,6 +366,38 @@ export function AchievementsEditorClient({
     });
   };
 
+  const handlePublish = () => {
+    if (!selectedAchievement || isDirty) return;
+    setFeedback(null);
+    startTransition(async () => {
+      const res = await publishAchievementAction({
+        id: selectedAchievement.id,
+        expectedUpdatedAt: selectedAchievement.updatedAt,
+      });
+      if (!res.ok) {
+        setFeedback({
+          type: "error",
+          text: res.error ?? "Failed to publish achievement.",
+        });
+        return;
+      }
+      setAchievements((prev) =>
+        prev.map((a) =>
+          a.id === selectedAchievement.id
+            ? { ...a, isPublished: true, hasDraft: false }
+            : a
+        )
+      );
+      setFeedback({
+        type: "success",
+        text: res.warning
+          ? `Achievement published. Note: ${res.warning}`
+          : "Achievement draft published to the live database.",
+      });
+      router.refresh();
+    });
+  };
+
   return (
     <div className="space-y-4">
       {feedback ? (
@@ -604,6 +638,16 @@ export function AchievementsEditorClient({
                 ) : null}
               </div>
             </div>
+
+            {selectedAchievement ? (
+              <PublishControlBar
+                isPublished={selectedAchievement.isPublished}
+                hasDraft={selectedAchievement.hasDraft}
+                isDirty={isDirty}
+                isPending={isPending}
+                onPublish={handlePublish}
+              />
+            ) : null}
 
             {/* Title & Issuing Organization */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

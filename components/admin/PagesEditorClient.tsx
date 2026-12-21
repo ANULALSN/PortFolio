@@ -1,14 +1,18 @@
 "use client";
 
 import { FileText, X } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
 import {
+  discardPageSectionDraftAction,
+  publishPageSectionAction,
   saveAboutDraftAction,
   saveContactDraftAction,
   saveFooterDraftAction,
   saveHeroDraftAction,
 } from "@/app/admin/(studio)/pages/actions";
 import { MediaAssetPicker } from "@/components/admin/MediaAssetPicker";
+import { PublishControlBar } from "@/components/admin/PublishControlBar";
 import {
   GlassSurface,
   PrimaryButton,
@@ -40,6 +44,7 @@ export function PagesEditorClient({
   initialData,
   mediaAssets,
 }: PagesEditorClientProps) {
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<EditorTab>("hero");
 
   // Saved baselines (updated when Save Draft succeeds)
@@ -73,6 +78,22 @@ export function PagesEditorClient({
     footer: initialData.footer.hasDraft,
   });
 
+  const [isPublishedMap, setIsPublishedMap] = useState<Record<EditorTab, boolean>>({
+    hero: initialData.hero.isPublished,
+    about: initialData.about.isPublished,
+    contact: initialData.contact.isPublished,
+    footer: initialData.footer.isPublished,
+  });
+
+  const [updatedAtMap, setUpdatedAtMap] = useState<Record<EditorTab, string | null>>({
+    hero: initialData.hero.updatedAt,
+    about: initialData.about.updatedAt,
+    contact: initialData.contact.updatedAt,
+    footer: initialData.footer.updatedAt,
+  });
+
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
+
   const [showResumePicker, setShowResumePicker] = useState(false);
   const [feedback, setFeedback] = useState<{
     type: "success" | "error";
@@ -102,6 +123,9 @@ export function PagesEditorClient({
       }
       setSavedHero(hero);
       setHasDraftMap((prev) => ({ ...prev, hero: true }));
+      if (res.updatedAt) {
+        setUpdatedAtMap((prev) => ({ ...prev, hero: res.updatedAt ?? null }));
+      }
       setFeedback({
         type: "success",
         text: "Hero draft saved privately. Live portfolio remains unchanged.",
@@ -120,6 +144,9 @@ export function PagesEditorClient({
       }
       setSavedAbout(about);
       setHasDraftMap((prev) => ({ ...prev, about: true }));
+      if (res.updatedAt) {
+        setUpdatedAtMap((prev) => ({ ...prev, about: res.updatedAt ?? null }));
+      }
       setFeedback({
         type: "success",
         text: "About draft saved privately. Live portfolio remains unchanged.",
@@ -137,7 +164,14 @@ export function PagesEditorClient({
         return;
       }
       setSavedContact(contact);
-      setHasDraftMap((prev) => ({ ...prev, contact: true }));
+      setHasDraftMap((prev) => ({ ...prev, contact: true, footer: true }));
+      if (res.updatedAt) {
+        setUpdatedAtMap((prev) => ({
+          ...prev,
+          contact: res.updatedAt ?? null,
+          footer: res.updatedAt ?? null,
+        }));
+      }
       setFeedback({
         type: "success",
         text: "Contact draft saved privately. Live portfolio remains unchanged.",
@@ -156,10 +190,78 @@ export function PagesEditorClient({
       }
       setSavedFooter(footer);
       setHasDraftMap((prev) => ({ ...prev, footer: true }));
+      if (res.updatedAt) {
+        setUpdatedAtMap((prev) => ({ ...prev, footer: res.updatedAt ?? null }));
+      }
       setFeedback({
         type: "success",
         text: "Footer draft saved privately. Live portfolio remains unchanged.",
       });
+    });
+  };
+
+  const handlePublishActive = () => {
+    if (dirtyMap[activeTab]) return;
+    setFeedback(null);
+    setConfirmDiscard(false);
+    startTransition(async () => {
+      const res = await publishPageSectionAction({
+        section: activeTab,
+        expectedUpdatedAt:
+          activeTab === "hero" || activeTab === "about" || activeTab === "footer"
+            ? updatedAtMap[activeTab]
+            : undefined,
+      });
+      if (!res.ok) {
+        setFeedback({
+          type: "error",
+          text: res.error ?? "Failed to publish section.",
+        });
+        return;
+      }
+      if (activeTab === "contact" || activeTab === "footer") {
+        setHasDraftMap((prev) => ({ ...prev, contact: false, footer: false }));
+        setIsPublishedMap((prev) => ({
+          ...prev,
+          contact: activeTab === "contact" ? true : prev.contact,
+          footer: true,
+        }));
+      } else {
+        setHasDraftMap((prev) => ({ ...prev, [activeTab]: false }));
+        setIsPublishedMap((prev) => ({ ...prev, [activeTab]: true }));
+      }
+      setFeedback({
+        type: "success",
+        text: res.warning
+          ? `Published. Note: ${res.warning}`
+          : "Saved draft published to the live database.",
+      });
+      router.refresh();
+    });
+  };
+
+  const handleDiscardActive = () => {
+    setFeedback(null);
+    startTransition(async () => {
+      const res = await discardPageSectionDraftAction(activeTab);
+      setConfirmDiscard(false);
+      if (!res.ok) {
+        setFeedback({
+          type: "error",
+          text: res.error ?? "Failed to discard draft.",
+        });
+        return;
+      }
+      if (activeTab === "contact" || activeTab === "footer") {
+        setHasDraftMap((prev) => ({ ...prev, contact: false, footer: false }));
+      } else {
+        setHasDraftMap((prev) => ({ ...prev, [activeTab]: false }));
+      }
+      setFeedback({
+        type: "success",
+        text: "Draft discarded. Published values preserved.",
+      });
+      router.refresh();
     });
   };
 
@@ -223,6 +325,60 @@ export function PagesEditorClient({
               : "Using baseline copy"}
         </p>
       </GlassSurface>
+
+      {/* Individual Section Publication & Discard Controls */}
+      <div className="space-y-2">
+        <PublishControlBar
+          isPublished={isPublishedMap[activeTab]}
+          hasDraft={hasDraftMap[activeTab]}
+          isDirty={dirtyMap[activeTab]}
+          isPending={isPending}
+          scopeNotice={
+            activeTab === "contact"
+              ? "Publishing Contact publishes both the Contact section and shared Site Settings (email, availability, social links, and any pending Footer draft)."
+              : activeTab === "footer"
+                ? "Publishing Footer publishes shared Site Settings (including any pending Contact email or social link changes)."
+                : undefined
+          }
+          onPublish={handlePublishActive}
+        />
+
+        {hasDraftMap[activeTab] ? (
+          <div className="flex justify-end px-1">
+            {confirmDiscard ? (
+              <div className="flex items-center gap-2">
+                <span className="font-sans text-[12px] text-[var(--color-vermilion)]">
+                  Discard saved {activeTab} draft?
+                </span>
+                <button
+                  type="button"
+                  onClick={handleDiscardActive}
+                  disabled={isPending}
+                  className="cursor-pointer rounded-full bg-[var(--color-vermilion)] px-3 py-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-white"
+                >
+                  Confirm
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setConfirmDiscard(false)}
+                  className="cursor-pointer font-mono text-[10px] uppercase tracking-[0.06em] text-[var(--color-graphite)]"
+                >
+                  Cancel
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmDiscard(true)}
+                disabled={isPending}
+                className="cursor-pointer font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-graphite)] hover:text-[var(--color-vermilion)]"
+              >
+                Discard saved {activeTab} draft
+              </button>
+            )}
+          </div>
+        ) : null}
+      </div>
 
       {/* Feedback Banner */}
       {feedback ? (

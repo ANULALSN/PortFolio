@@ -21,6 +21,9 @@ import {
   discardCategoryDraftAction,
   discardExplorationDraftAction,
   discardTechnologyDraftAction,
+  publishCategoryAction,
+  publishExplorationAction,
+  publishTechnologyAction,
   reorderCategoriesDraftAction,
   reorderTechnologiesDraftAction,
   saveCategoryDraftAction,
@@ -28,6 +31,7 @@ import {
   saveTechnologyDraftAction,
 } from "@/app/admin/(studio)/toolkit/actions";
 import { MediaAssetPicker } from "@/components/admin/MediaAssetPicker";
+import { PublishControlBar } from "@/components/admin/PublishControlBar";
 import {
   GlassSurface,
   PrimaryButton,
@@ -738,6 +742,77 @@ export function ToolkitEditorClient({
     ? imageAssetsById.get(expForm.illustrationMediaId)
     : undefined;
 
+  const handlePublishCategory = () => {
+    if (!selectedCat || catDirty) return;
+    setFeedback(null);
+    startTransition(async () => {
+      const res = await publishCategoryAction({
+        id: selectedCat.id,
+        expectedUpdatedAt: selectedCat.updatedAt,
+      });
+      if (!res.ok) {
+        setFeedback({ type: "error", text: res.error ?? "Failed to publish category." });
+        return;
+      }
+      setCategories((prev) =>
+        prev.map((c) =>
+          c.id === selectedCat.id ? { ...c, isPublished: true, hasDraft: false } : c
+        )
+      );
+      setFeedback({ type: "success", text: "Category draft published to the live database." });
+      router.refresh();
+    });
+  };
+
+  const handlePublishTechnology = () => {
+    if (!selectedTech || techDirty) return;
+    setFeedback(null);
+    startTransition(async () => {
+      const res = await publishTechnologyAction({
+        id: selectedTech.id,
+        expectedUpdatedAt: selectedTech.updatedAt,
+      });
+      if (!res.ok) {
+        setFeedback({ type: "error", text: res.error ?? "Failed to publish technology." });
+        return;
+      }
+      setTechnologies((prev) =>
+        prev.map((t) =>
+          t.id === selectedTech.id ? { ...t, isPublished: true, hasDraft: false } : t
+        )
+      );
+      setFeedback({ type: "success", text: "Technology draft published to the live database." });
+      router.refresh();
+    });
+  };
+
+  const handlePublishExploration = () => {
+    if (!selectedExp || expDirty) return;
+    setFeedback(null);
+    startTransition(async () => {
+      const res = await publishExplorationAction({
+        id: selectedExp.id,
+        expectedUpdatedAt: selectedExp.updatedAt,
+      });
+      if (!res.ok) {
+        setFeedback({ type: "error", text: res.error ?? "Failed to publish exploration." });
+        return;
+      }
+      setExplorations((prev) =>
+        prev.map((e) =>
+          e.id === selectedExp.id ? { ...e, isPublished: true, hasDraft: false } : e
+        )
+      );
+      setFeedback({
+        type: "success",
+        text: res.warning
+          ? `Exploration published. Note: ${res.warning}`
+          : "Exploration draft published to the live database.",
+      });
+      router.refresh();
+    });
+  };
+
   return (
     <div className="space-y-4">
       {/* Tabs */}
@@ -953,6 +1028,16 @@ export function ToolkitEditorClient({
                   </span>
                 ) : null}
               </div>
+
+              {selectedCat ? (
+                <PublishControlBar
+                  isPublished={selectedCat.isPublished}
+                  hasDraft={selectedCat.hasDraft}
+                  isDirty={catDirty}
+                  isPending={isPending}
+                  onPublish={handlePublishCategory}
+                />
+              ) : null}
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="space-y-1.5 sm:col-span-2">
@@ -1362,6 +1447,17 @@ export function ToolkitEditorClient({
                 ) : null}
               </div>
 
+              {selectedTech ? (
+                <PublishControlBar
+                  isPublished={selectedTech.isPublished}
+                  hasDraft={selectedTech.hasDraft}
+                  isDirty={techDirty}
+                  isPending={isPending}
+                  scopeNotice="Requires its parent category to be published first."
+                  onPublish={handlePublishTechnology}
+                />
+              ) : null}
+
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="space-y-1.5">
                   <label htmlFor="tech-name" className={LABEL_CLASS}>
@@ -1705,6 +1801,16 @@ export function ToolkitEditorClient({
                   </span>
                 ) : null}
               </div>
+
+              {selectedExp ? (
+                <PublishControlBar
+                  isPublished={selectedExp.isPublished}
+                  hasDraft={selectedExp.hasDraft}
+                  isDirty={expDirty}
+                  isPending={isPending}
+                  onPublish={handlePublishExploration}
+                />
+              ) : null}
 
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="space-y-1.5">

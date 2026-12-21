@@ -20,6 +20,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 export interface ToolkitActionResult<T = unknown> {
   ok: boolean;
   error?: string;
+  warning?: string;
   id?: string;
   updatedAt?: string;
   revertedData?: T;
@@ -141,6 +142,7 @@ function explorationToPayload(
     illustration_alt: data.illustrationAlt,
     is_active: data.isActive,
     display_order: data.displayOrder,
+    media_action: data.illustrationMediaId ? "replace" : "remove",
   };
 }
 
@@ -954,4 +956,43 @@ export async function discardExplorationDraftAction(
           : "Failed to discard exploration draft.",
     };
   }
+}
+
+export async function publishCategoryAction(input: {
+  id: string;
+  expectedUpdatedAt?: string | null;
+}): Promise<ToolkitActionResult> {
+  const { publishEntityDraft } = await import("@/lib/studio/publish");
+  const res = await publishEntityDraft({
+    entityTable: "toolkit_categories",
+    entityId: input.id,
+    expectedUpdatedAt: input.expectedUpdatedAt,
+  });
+  return { ok: res.ok, error: res.error, warning: res.warning, id: input.id };
+}
+
+export async function publishTechnologyAction(input: {
+  id: string;
+  expectedUpdatedAt?: string | null;
+}): Promise<ToolkitActionResult> {
+  const { publishEntityDraft } = await import("@/lib/studio/publish");
+  const res = await publishEntityDraft({
+    entityTable: "toolkit_items",
+    entityId: input.id,
+    expectedUpdatedAt: input.expectedUpdatedAt,
+  });
+  return { ok: res.ok, error: res.error, warning: res.warning, id: input.id };
+}
+
+export async function publishExplorationAction(input: {
+  id: string;
+  expectedUpdatedAt?: string | null;
+}): Promise<ToolkitActionResult> {
+  const { publishEntityDraft } = await import("@/lib/studio/publish");
+  const res = await publishEntityDraft({
+    entityTable: "current_explorations",
+    entityId: input.id,
+    expectedUpdatedAt: input.expectedUpdatedAt,
+  });
+  return { ok: res.ok, error: res.error, warning: res.warning, id: input.id };
 }

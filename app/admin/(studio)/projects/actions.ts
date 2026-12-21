@@ -14,6 +14,7 @@ import { createServerSupabaseClient } from "@/lib/supabase/server";
 export interface ProjectActionResult {
   ok: boolean;
   error?: string;
+  warning?: string;
   projectId?: string;
   updatedAt?: string;
   revertedData?: ProjectDraftPayload;
@@ -93,6 +94,7 @@ function toDraftPayload(data: ProjectDraftPayload): Record<string, unknown> {
     accent_tone: data.accentTone,
     placeholder_theme: data.placeholderTheme,
     display_order: data.displayOrder,
+    media_action: data.thumbnailMediaId ? "replace" : "remove",
   };
 }
 
@@ -344,6 +346,7 @@ export async function reorderProjectsDraftAction(
             is_featured: Boolean(proj.is_featured),
             accent_tone: proj.accent_tone ?? "none",
             placeholder_theme: proj.placeholder_theme ?? "dark",
+            media_action: "keep",
           };
 
       upserts.push({
@@ -481,4 +484,22 @@ export async function discardProjectDraftAction(
         err instanceof Error ? err.message : "Failed to discard project draft.",
     };
   }
+}
+
+export async function publishProjectAction(input: {
+  id: string;
+  expectedUpdatedAt?: string | null;
+}): Promise<ProjectActionResult> {
+  const { publishEntityDraft } = await import("@/lib/studio/publish");
+  const res = await publishEntityDraft({
+    entityTable: "projects",
+    entityId: input.id,
+    expectedUpdatedAt: input.expectedUpdatedAt,
+  });
+  return {
+    ok: res.ok,
+    error: res.error,
+    warning: res.warning,
+    projectId: input.id,
+  };
 }
