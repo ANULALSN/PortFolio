@@ -80,6 +80,7 @@
 - [x] **Phase 4C.3:** Hero, About, Contact & Footer Editors (`/admin/pages`, private `content_drafts` persistence, `MediaAssetPicker` integration, URL/email validation)
 - [x] **Phase 4C.4:** Projects Management (`/admin/projects`, private `content_drafts` persistence, `MediaAssetPicker` cover image selection, ordering, draft discard/delete)
 - [x] **Phase 4C.5:** Achievements & Certificates (`/admin/achievements`, private `content_drafts` persistence, `MediaAssetPicker` certificate PDF selection, signed preview, ordering, draft discard/delete)
+- [x] **Phase 4C.6:** Toolkit & Current Explorations (`/admin/toolkit`, Categories, controlled-icon Technologies, Current Explorations, parent-child deletion protection)
 - Connect Server Components to Supabase queries with fallback/typed contracts
 
 ## Phase 5 — Owner-Only Admin Publishing & Media Workflows *(Pending)*
