@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import Image from "next/image";
+
+export const metadata: Metadata = {
+  title: "Design System — Anulal",
+  robots: { index: false, follow: false },
+};
 import {
   ArrowDown,
   ArrowRight,

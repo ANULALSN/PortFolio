@@ -132,7 +132,7 @@ export function FloatingNav({ data, activeSection }: FloatingNavProps) {
           href="#top"
           aria-label="Back to top"
           onClick={() => setSelected(undefined)}
-          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-transform duration-200 hover:scale-110 active:scale-95 sm:h-5 sm:w-5"
+          className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full transition-transform duration-200 hover:scale-110 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ink)] sm:h-5 sm:w-5"
         >
           <span className="h-2.5 w-2.5 rounded-full bg-[var(--color-vermilion)] md:h-[9px] md:w-[9px]" />
         </Link>
@@ -169,7 +169,7 @@ export function FloatingNav({ data, activeSection }: FloatingNavProps) {
                 <Link
                   href={item.href}
                   onClick={() => setSelected(item.sectionId)}
-                  className={`inline-flex items-center rounded-[var(--radius-pill)] px-2.5 py-1 font-sans text-[13px] transition-[color,background-color,transform] duration-200 active:scale-[0.97] sm:px-3.5 sm:py-1.5 sm:text-[15px] md:h-[38px] md:px-3.5 md:py-0 md:text-[16px] ${
+                  className={`inline-flex items-center rounded-[var(--radius-pill)] px-2.5 py-1 font-sans text-[13px] transition-[color,background-color,transform] duration-200 active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-ink)] sm:px-3.5 sm:py-1.5 sm:text-[15px] md:h-[38px] md:px-3.5 md:py-0 md:text-[16px] ${
                     isActive
                       ? "font-medium text-[var(--color-ink)]"
                       : "font-normal text-[var(--color-ink)] hover:bg-[var(--color-glass-elevated)]/45"

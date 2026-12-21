@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Caveat, DM_Mono, Instrument_Serif, Inter } from "next/font/google";
+import { getSiteUrl } from "@/lib/site-url";
 import "./globals.css";
 
 const instrumentSerif = Instrument_Serif({
@@ -31,10 +32,27 @@ const caveat = Caveat({
   display: "swap",
 });
 
+const SITE_TITLE = "Anulal — Portfolio";
+const SITE_DESCRIPTION =
+  "Editorial web interfaces, backend systems, and local AI tools.";
+
 export const metadata: Metadata = {
-  title: "Anulal — Portfolio",
-  description:
-    "Editorial web interfaces, backend systems, and local AI tools.",
+  metadataBase: new URL(getSiteUrl()),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  openGraph: {
+    type: "website",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+    siteName: SITE_TITLE,
+    locale: "en_US",
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: SITE_TITLE,
+    description: SITE_DESCRIPTION,
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
