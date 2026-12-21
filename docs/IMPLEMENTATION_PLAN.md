@@ -81,6 +81,11 @@
 - [x] **Phase 4C.4:** Projects Management (`/admin/projects`, private `content_drafts` persistence, `MediaAssetPicker` cover image selection, ordering, draft discard/delete)
 - [x] **Phase 4C.5:** Achievements & Certificates (`/admin/achievements`, private `content_drafts` persistence, `MediaAssetPicker` certificate PDF selection, signed preview, ordering, draft discard/delete)
 - [x] **Phase 4C.6:** Toolkit & Current Explorations (`/admin/toolkit`, Categories, controlled-icon Technologies, Current Explorations, parent-child deletion protection)
+- [x] **Phase 4C.7A:** Publication Architecture & Dependency Audit (`docs/PUBLICATION_ARCHITECTURE.md` — F-01 explicit clearing, F-02 server-only `/api/documents/[id]` delivery, F-03 scoped `remotePatterns` + unoptimized private previews, F-04 Storage/DB consistency, F-05 individual publication first)
+- [ ] **Phase 4C.7B:** Private Preview Route (`/preview` with merged drafts, signed staging media, `no-store`, `PortfolioPageView` reuse)
+- [ ] **Phase 4C.7C:** Media Promotion & Document Delivery (`portfolio-staging` → `portfolio-media`/`portfolio-documents` with compensating rollback, remove `anon` `portfolio-documents` Storage policy, `/api/documents/[id]`, `remotePatterns`)
+- [ ] **Phase 4C.7D:** Individual Entity Publication Workflow (Backward-compatible `publish_entity_draft` explicit clearing, per-entity publish, parent category dependency checks, `revalidatePath('/')`; Publish-All deferred until verified)
+- [ ] **Phase 4C.7E:** Public Portfolio Integration (`app/page.tsx` connected to published Supabase queries with `data/portfolio.ts` fallback)
 - Connect Server Components to Supabase queries with fallback/typed contracts
 
 ## Phase 5 — Owner-Only Admin Publishing & Media Workflows *(Pending)*
