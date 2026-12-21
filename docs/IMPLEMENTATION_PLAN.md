@@ -78,6 +78,7 @@
 - [x] **Phase 4C.1:** Studio Dashboard Foundation (protected layout, Studio sidebar & mobile nav, Overview with real DB counts, protected module placeholders)
 - [x] **Phase 4C.2:** Media & Document Library (`/admin/media`, private staging uploads, signed previews, metadata editing, safe deletion, reusable asset picker)
 - [x] **Phase 4C.3:** Hero, About, Contact & Footer Editors (`/admin/pages`, private `content_drafts` persistence, `MediaAssetPicker` integration, URL/email validation)
+- [x] **Phase 4C.4:** Projects Management (`/admin/projects`, private `content_drafts` persistence, `MediaAssetPicker` cover image selection, ordering, draft discard/delete)
 - Connect Server Components to Supabase queries with fallback/typed contracts
 
 ## Phase 5 — Owner-Only Admin Publishing & Media Workflows *(Pending)*

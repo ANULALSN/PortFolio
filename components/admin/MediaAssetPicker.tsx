@@ -9,6 +9,7 @@ import type { MediaAssetKind } from "@/lib/studio/media-validation";
 interface MediaAssetPickerProps {
   assets: MediaAssetItem[];
   acceptKinds?: MediaAssetKind[];
+  acceptMimePrefix?: string;
   selectedId?: string | null;
   onSelect: (asset: MediaAssetItem) => void;
   onClose: () => void;
@@ -21,6 +22,7 @@ interface MediaAssetPickerProps {
 export function MediaAssetPicker({
   assets,
   acceptKinds,
+  acceptMimePrefix,
   selectedId = null,
   onSelect,
   onClose,
@@ -31,6 +33,9 @@ export function MediaAssetPicker({
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return assets.filter((asset) => {
+      if (acceptMimePrefix && !asset.mimeType.startsWith(acceptMimePrefix)) {
+        return false;
+      }
       if (acceptKinds && acceptKinds.length > 0 && !acceptKinds.includes(asset.assetKind)) {
         return false;
       }
@@ -40,7 +45,7 @@ export function MediaAssetPicker({
         (asset.altText ?? "").toLowerCase().includes(q)
       );
     });
-  }, [assets, acceptKinds, query]);
+  }, [assets, acceptKinds, acceptMimePrefix, query]);
 
   return (
     <div
