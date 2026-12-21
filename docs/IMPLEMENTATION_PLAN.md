@@ -74,7 +74,7 @@
 - [x] Built Paper & Glass `/admin/login` and `/admin` auth shell (`app/admin/login/page.tsx`, `components/admin/LoginForm.tsx`, `app/admin/actions.ts`) with `<Suspense>` boundaries and open-redirect protection
 - [x] Verified automated & manual acceptance tests (login, session persistence, logout/cookie invalidation, non-owner denial, zero `Date.now()` dev overlay warnings)
 
-### Phase 4C — Studio Dashboard & CMS Integration *(In Progress)*
+### Phase 4C — Studio Dashboard & CMS Integration *(Completed & Approved)*
 - [x] **Phase 4C.1:** Studio Dashboard Foundation (protected layout, Studio sidebar & mobile nav, Overview with real DB counts, protected module placeholders)
 - [x] **Phase 4C.2:** Media & Document Library (`/admin/media`, private staging uploads, signed previews, metadata editing, safe deletion, reusable asset picker)
 - [x] **Phase 4C.3:** Hero, About, Contact & Footer Editors (`/admin/pages`, private `content_drafts` persistence, `MediaAssetPicker` integration, URL/email validation)
@@ -85,6 +85,7 @@
 - [x] **Phase 4C.7B:** Private Preview Route (`/preview` with merged drafts, signed staging media, `no-store`, `PortfolioPageView` reuse)
 - [x] **Phase 4C.7C:** Private Storage, Media Promotion & Controlled Delivery (`202612210003_private_storage_rls.sql` applied remotely, `/api/documents/[id]`, `/api/media/[id]`, `lib/studio/media-promotion.ts` with concurrency & rollback guards, remote security matrix verified)
 - [x] **Phase 4C.7D:** Individual Entity Publication & Discard Controls (`202612210004_publish_explicit_clearing_and_concurrency.sql` applied remotely, `publication_receipts`, shared-reference archival protection, `media_action` + key-presence clearing, `lib/studio/publish.ts`, `PublishControlBar` across all Studio editors)
+- [x] **Phase 4C.7E & 4C.8:** Site Settings & Final CMS Completion (`/admin/settings` functional editor for availability, nav links, and global résumé PDF; final Studio route, security, and build verification; public `/` integration deferred to Phase 4D)
 - [ ] **Phase 4C.7E:** Public Portfolio Integration (`app/page.tsx` connected to published Supabase queries with `data/portfolio.ts` fallback)
 - Connect Server Components to Supabase queries with fallback/typed contracts
 

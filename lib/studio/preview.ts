@@ -69,7 +69,7 @@ export async function getPreviewPortfolioData(): Promise<PreviewResolutionResult
     supabase
       .from("site_settings")
       .select(
-        "id, availability_label, is_available, contact_email, availability_note, github_url, linkedin_url, instagram_url, resume_media_id, footer_credit_text, footer_tagline, footer_back_to_top_label"
+        "id, availability_label, is_available, contact_email, availability_note, github_url, linkedin_url, instagram_url, resume_media_id, nav_links, footer_credit_text, footer_tagline, footer_back_to_top_label"
       )
       .eq("singleton_key", "default")
       .maybeSingle(),
@@ -583,8 +583,25 @@ export async function getPreviewPortfolioData(): Promise<PreviewResolutionResult
     ),
   };
 
+  const rawNavLinks =
+    "nav_links" in sp ? sp.nav_links : settingsRow?.nav_links;
+  const parsedNavLinks = Array.isArray(rawNavLinks)
+    ? rawNavLinks
+        .map((item) => {
+          const rec = asRecord(item);
+          const label = str(rec.label).trim();
+          const href = str(rec.href).trim();
+          const sectionId = str(rec.sectionId).trim();
+          return label && href && sectionId ? { label, href, sectionId } : null;
+        })
+        .filter(
+          (item): item is { label: string; href: string; sectionId: string } =>
+            item !== null
+        )
+    : [];
+
   const nav = {
-    ...SITE_NAV_DATA,
+    links: parsedNavLinks.length > 0 ? parsedNavLinks : SITE_NAV_DATA.links,
     availabilityLabel: str(
       sp.availability_label,
       settingsRow?.availability_label || SITE_NAV_DATA.availabilityLabel
