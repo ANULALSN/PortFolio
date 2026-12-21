@@ -99,6 +99,7 @@
 - Build file/document uploaders for thumbnails, certificates, and résumé PDF
 - Implement Draft → `/preview` → Publish (`revalidatePath('/')`) workflow
 
-## Phase 6 — Motion, Verification & Deployment Readiness *(Pending)*
-- **Future Hero Stop-Motion Collage Assembly Animation:** Independent `DecorativeAssetLayer` elements arriving from different directions with stepped movement, subtle rotations, and staggered timing into exact locked positions
-- Final visual & responsive checks, `npm run build`, and Vercel deployment readiness
+## Phase 6 — Motion, Verification & Deployment Readiness *(In Progress)*
+- [x] **Phase 5A — Hero Stop-Motion Collage Animation:** Staggered stepped CSS entrance (`steps(5, end)`) across all Hero collage pieces with `prefers-reduced-motion` support and zero layout shift
+- [ ] **Phase 5B & 5C — Section Scroll Reveals & Micro-Interactions:** Subtle once-only IntersectionObserver section reveals, refined button press feedback, and card/navbar transitions (awaiting visual review)
+- [ ] Final visual & responsive checks, `npm run build`, and Vercel deployment readiness

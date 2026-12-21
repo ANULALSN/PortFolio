@@ -99,3 +99,34 @@
   mix-blend-mode: multiply;
   pointer-events: none;
 }
+
+/* Phase 5A: Stop-motion Hero collage assembly (plays once, zero layout shift) */
+@keyframes hero-collage-assemble {
+  0% {
+    opacity: 0;
+    transform: translate3d(var(--sm-x, 0px), var(--sm-y, 0px), 0)
+      rotate(var(--sm-r, 0deg))
+      scale(var(--sm-s, 0.96));
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+}
+
+.hero-collage-step {
+  animation-name: hero-collage-assemble;
+  animation-duration: var(--sm-dur, 440ms);
+  animation-timing-function: steps(5, end);
+  animation-delay: var(--sm-delay, 0ms);
+  animation-fill-mode: both;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-collage-step {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
