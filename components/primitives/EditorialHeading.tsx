@@ -9,6 +9,23 @@ interface EditorialHeadingProps {
   className?: string;
 }
 
+const NO_SPACE_BEFORE = /^[.,!?;:)'"’”\]\s]/;
+const NO_SPACE_AFTER = /[(\['"‘“\s]$/;
+
+/**
+ * Returns a single natural space between adjacent heading fragments when
+ * CMS trimming removed trailing/leading whitespace, without duplicating
+ * existing whitespace or inserting spaces before punctuation.
+ */
+export function getHeadingJoinSpace(
+  left?: string | null,
+  right?: string | null
+): string {
+  if (!left || !right) return "";
+  if (NO_SPACE_AFTER.test(left) || NO_SPACE_BEFORE.test(right)) return "";
+  return " ";
+}
+
 /**
  * Instrument Serif display heading with optional inline Vermilion italic accent.
  */
@@ -30,11 +47,15 @@ export function EditorialHeading({
       ? "text-[length:var(--text-hero-italic)]"
       : "text-[length:var(--text-section-heading)]";
 
+  const spaceBeforeItalic = getHeadingJoinSpace(prefix, italicAccent);
+  const spaceAfterItalic = getHeadingJoinSpace(italicAccent, suffix);
+
   return (
     <Component
       className={`font-serif font-normal tracking-[-0.01em] text-[var(--color-ink)] ${sizeClass} ${className}`}
     >
       {prefix}
+      {spaceBeforeItalic}
       {italicAccent ? (
         <em
           className={`font-serif italic text-[var(--color-vermilion)] ${italicSizeClass}`}
@@ -42,6 +63,7 @@ export function EditorialHeading({
           {italicAccent}
         </em>
       ) : null}
+      {spaceAfterItalic}
       {suffix ?? null}
     </Component>
   );

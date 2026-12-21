@@ -6,6 +6,7 @@ import {
   PrimaryButton,
   SecondaryButton,
 } from "@/components/primitives";
+import { getHeadingJoinSpace } from "@/components/primitives/EditorialHeading";
 import type { HeroContentData } from "@/types/portfolio";
 
 interface HeroSectionProps {
@@ -170,6 +171,7 @@ export function HeroSection({ data }: HeroSectionProps) {
 
             <h1 className="mt-4 font-serif text-[length:var(--text-hero)] font-normal leading-[1.02] tracking-[-0.01em] text-[var(--color-ink)]">
               {data.headingLine1Prefix}
+              {getHeadingJoinSpace(data.headingLine1Prefix, data.headingItalic)}
               <em className="font-serif text-[length:var(--text-hero-italic)] italic text-[var(--color-vermilion)]">
                 {data.headingItalic}
               </em>

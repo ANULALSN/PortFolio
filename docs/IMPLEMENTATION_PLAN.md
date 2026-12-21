@@ -87,7 +87,10 @@
 - [x] **Phase 4C.7D:** Individual Entity Publication & Discard Controls (`202612210004_publish_explicit_clearing_and_concurrency.sql` applied remotely, `publication_receipts`, shared-reference archival protection, `media_action` + key-presence clearing, `lib/studio/publish.ts`, `PublishControlBar` across all Studio editors)
 - [x] **Phase 4C.7E & 4C.8:** Site Settings & Final CMS Completion (`/admin/settings` functional editor for availability, nav links, and global résumé PDF; final Studio route, security, and build verification; public `/` integration deferred to Phase 4D)
 - [ ] **Phase 4C.7E:** Public Portfolio Integration (`app/page.tsx` connected to published Supabase queries with `data/portfolio.ts` fallback)
-- Connect Server Components to Supabase queries with fallback/typed contracts
+### Phase 4D — Public Portfolio Integration *(Completed & Approved)*
+- [x] Seeded approved baseline content from `data/portfolio.ts` into Supabase (`scripts/seed-baseline.mjs`) while preserving existing published records and unpublished drafts
+- [x] Implemented cached public loader (`lib/portfolio/public.ts`) using `createPublicSupabaseClient()`, `'use cache'`, `cacheTag("portfolio-public")`, RLS/views (`published_portfolio_sections`, `published_toolkit_items`), and `/api/media/[id]` + `/api/documents/[id]` delivery URLs
+- [x] Connected `app/page.tsx` to `getPublishedPortfolioData()` and wired `updateTag("portfolio-public")` + `revalidatePath("/")` in `lib/studio/publish.ts`
 
 ## Phase 5 — Owner-Only Admin Publishing & Media Workflows *(Pending)*
 - Implement `/admin/login` and `middleware.ts` route protection

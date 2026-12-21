@@ -1,6 +1,6 @@
 import "server-only";
 import crypto from "node:crypto";
-import { revalidatePath } from "next/cache";
+import { revalidatePath, updateTag } from "next/cache";
 import { assertAdmin } from "@/lib/auth/admin";
 import {
   cleanupPromotedStagingSource,
@@ -56,6 +56,8 @@ function getMediaTargetKind(
 }
 
 function revalidateAfterPublish(entityTable: PublishableEntityTable) {
+  updateTag("portfolio-public");
+  revalidatePath("/");
   revalidatePath("/admin");
   revalidatePath("/preview");
   revalidatePath("/admin/media");
