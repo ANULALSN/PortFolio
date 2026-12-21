@@ -2,6 +2,8 @@ import { Suspense } from "react";
 import { StudioModulePlaceholder } from "@/components/admin/StudioModulePlaceholder";
 import { requireAdmin } from "@/lib/auth/admin";
 
+export const instant = false;
+
 async function SettingsModuleContent() {
   await requireAdmin();
   return (

@@ -4,6 +4,8 @@ import { StudioShell } from "@/components/admin/StudioShell";
 import { PaperTextureLayer } from "@/components/primitives";
 import { requireAdmin } from "@/lib/auth/admin";
 
+export const instant = false;
+
 export const metadata: Metadata = {
   title: "Studio — Anulal",
   robots: { index: false, follow: false },

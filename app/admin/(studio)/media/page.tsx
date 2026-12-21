@@ -8,6 +8,8 @@ import {
 import { requireAdmin } from "@/lib/auth/admin";
 import { listMediaAssets } from "@/lib/studio/media";
 
+export const instant = false;
+
 async function MediaLibraryContent() {
   await requireAdmin();
   const assets = await listMediaAssets();

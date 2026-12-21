@@ -18,6 +18,8 @@ import {
 import { requireAdmin } from "@/lib/auth/admin";
 import { getStudioOverviewStats } from "@/lib/studio/overview";
 
+export const instant = false;
+
 const CHAPTER_LINKS = [
   { index: "01", title: "Hero", note: "Opening statement & CTAs", href: "/admin/pages" },
   { index: "02", title: "About", note: "Story, stats & résumé", href: "/admin/pages" },
