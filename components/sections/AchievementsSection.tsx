@@ -9,6 +9,7 @@ import { FeaturedAchievementCard } from "./achievements/FeaturedAchievementCard"
 
 interface AchievementsSectionProps {
   data: AchievementsContentData;
+  includeDrafts?: boolean;
 }
 
 /**
@@ -16,9 +17,12 @@ interface AchievementsSectionProps {
  * Reproduces 04-Acheivements.png's 3-column asymmetrical layout:
  * 1 tall featured award card on the left + 2 columns of 4 compact recognition cards.
  */
-export function AchievementsSection({ data }: AchievementsSectionProps) {
+export function AchievementsSection({
+  data,
+  includeDrafts = false,
+}: AchievementsSectionProps) {
   const published = data.achievements
-    .filter((a) => a.status === "published")
+    .filter((a) => includeDrafts || a.status === "published")
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const featured = published.find((a) => a.isFeatured) ?? null;

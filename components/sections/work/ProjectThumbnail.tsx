@@ -31,6 +31,7 @@ export function ProjectThumbnail({
           alt={alt}
           fill
           loading="lazy"
+          unoptimized={src.startsWith("http")}
           sizes="(max-width: 768px) 100vw, (max-width: 1340px) 50vw, 600px"
           className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.02]"
         />

@@ -9,6 +9,7 @@ import { ProjectCard } from "./work/ProjectCard";
 
 interface WorkSectionProps {
   data: WorkContentData;
+  includeDrafts?: boolean;
 }
 
 /**
@@ -17,9 +18,9 @@ interface WorkSectionProps {
  * 1 full-width featured project followed by a staggered two-column zigzag grid
  * on tablet/desktop, collapsing cleanly to chronological order on mobile.
  */
-export function WorkSection({ data }: WorkSectionProps) {
+export function WorkSection({ data, includeDrafts = false }: WorkSectionProps) {
   const publishedProjects = data.projects
-    .filter((p) => p.status === "published")
+    .filter((p) => includeDrafts || p.status === "published")
     .sort((a, b) => a.displayOrder - b.displayOrder);
 
   const featuredProjects = publishedProjects.filter((p) => p.isFeatured);

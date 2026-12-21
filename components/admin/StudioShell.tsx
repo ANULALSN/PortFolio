@@ -103,6 +103,14 @@ export function StudioShell({ ownerEmail, children }: StudioShellProps) {
 
       <div className="flex flex-col gap-1.5">
         <Link
+          href="/preview"
+          className="flex items-center justify-between rounded-[12px] border border-[var(--color-vermilion)]/35 bg-[var(--color-vermilion)]/10 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-vermilion)] transition-colors hover:bg-[var(--color-vermilion)] hover:text-white"
+        >
+          <span>Preview Portfolio</span>
+          <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.65} />
+        </Link>
+
+        <Link
           href="/"
           className="flex items-center justify-between rounded-[12px] border border-[var(--color-divider)] bg-white/40 px-3 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[var(--color-ink)] transition-colors hover:bg-white/70"
         >

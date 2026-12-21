@@ -32,6 +32,7 @@ export function CurrentExploration({ data }: CurrentExplorationProps) {
             width={380}
             height={220}
             loading="lazy"
+            unoptimized={data.illustrationUrl.startsWith("http")}
             className="h-auto w-full object-contain"
           />
         </div>
